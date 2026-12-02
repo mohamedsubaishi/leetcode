@@ -1,18 +1,18 @@
 class Solution {
     public int maxProfit(int[] prices) {
-        int minprofit=prices[0];
-        int maxprofit=0;
-        for(int i=1;i<prices.length;i++)
+        int cheapday=Integer.MAX_VALUE;
+        int maxprof=0;
+        for(int i=0;i<prices.length;i++)
         {
-            if(minprofit>prices[i])
+            if(cheapday>prices[i])
             {
-                minprofit=prices[i];
+                cheapday=prices[i];
             }
             else{
-                int curprofit=prices[i]-minprofit;
-                maxprofit=Math.max(maxprofit,curprofit);
+                int profit=prices[i]-cheapday;
+                maxprof=Math.max(profit,maxprof);
             }
         }
-        return maxprofit;
+        return maxprof;
     }
 }
