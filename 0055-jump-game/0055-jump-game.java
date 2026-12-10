@@ -1,12 +1,12 @@
 class Solution {
     public boolean canJump(int[] nums) {
-        int maxjump=0;
+        int maxreach=0;
         for(int i=0;i<nums.length;i++)
         {
-            if(i>maxjump)
+            if(i>maxreach)
             return false;
-            maxjump=Math.max(maxjump,i+nums[i]);
-            if(maxjump>=nums.length-1)
+            maxreach=Math.max(maxreach,i+nums[i]);
+            if(maxreach>=nums.length-1)
             return true;
         }
         return false;
